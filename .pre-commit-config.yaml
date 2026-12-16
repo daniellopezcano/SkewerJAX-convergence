@@ -1,0 +1,36 @@
+# pre-commit hooks, those of SkewerJAX-core: once per clone `pre-commit install`; on every file
+# `pre-commit run --all-files` (what CI's lint job runs).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files   # skewers, statistics and figures stay outside git
+        args: [--maxkb=1024, --enforce-all]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: debug-statements
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.39.0
+    hooks:
+      - id: check-github-workflows
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3                      # the ruff of environment.yml
+    hooks:
+      - id: ruff-check                # lint (pyproject.toml [tool.ruff]); the notebooks are excluded there
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.1
+    hooks:
+      - id: nbstripout                # the notebooks are committed with their outputs cleared
+        args: [--keep-id]

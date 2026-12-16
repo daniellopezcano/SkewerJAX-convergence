@@ -1,0 +1,44 @@
+# The environment of SkewerJAX-convergence (Python 3.11, JAX 0.6.2 with the CUDA 12 plugin; the versions SkewerJAX is
+# validated with). `bash scripts/install.sh` does everything (README: Installation). By hand, with SkewerJAX-core and
+# SkewerJAX-stats cloned next to this repository (../SkewerJAX-core, ../SkewerJAX-stats), from the repository root:
+#
+#   conda env create -f environment.yml          # installs SkewerJAX-core, SkewerJAX-stats and this repository (editable)
+#   conda activate sjx-convergence
+#   python -m ipykernel install --user --name sjx-convergence --display-name sjx-convergence
+#
+# JAX runs on the CPU unless JAX_PLATFORMS=cuda,cpu (the notebooks set it); the GPU is optional.
+# fake_spectra (notebook 04) is built apart: scripts/build_fake_spectra.sh.
+name: sjx-convergence
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - jax[cuda12]==0.6.2
+      - jaxlib==0.6.2
+      - numpy==1.26.4
+      - scipy==1.16.3
+      - h5py==3.15.1
+      - matplotlib==3.10.8
+      - diffrax==0.7.0
+      - equinox==0.13.2
+      - exojax==2.2.2
+      - numba==0.68.1
+      - jupyter==1.1.1
+      - ipykernel==7.4.0
+      - ipympl==0.10.0
+      - nbconvert==7.17.2
+      - nbformat==5.11.1
+      - pytest==9.2.0
+      - ruff==0.17.3
+      - pre-commit==4.7.0
+      - nbstripout==0.9.1
+      - tqdm==4.70.1
+      - pyyaml==6.0.3
+      - psutil==7.2.2
+      - nvidia-ml-py==13.615.71
+      - classy==3.4.3.0     # CLASS: the linear P(k) of notebooks 02 to 04; compiled by pip (gcc, make)
+      - -e ../SkewerJAX-core
+      - -e ../SkewerJAX-stats
+      - -e .

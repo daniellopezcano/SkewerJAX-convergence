@@ -1,0 +1,47 @@
+# Python build and run artefacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# notebooks: checkpoints, executed copies, and the figures they save (the notebooks are committed with outputs cleared)
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+notebooks/figures/
+
+# tools: caches and reports
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# environments
+.venv/
+venv/
+.env
+
+# caches written by JAX
+.jax_cache/
+jax_cache/
+*.xla_dump/
+
+# fake_spectra (notebook 04): its git clone and its build (scripts/build_fake_spectra.sh)
+external/
+
+# the skewers and the statistics: outside the repository ($SKEWERJAX_CAMPAIGN, $SKEWERJAX_PRODUCTION)
+skewerjax_production/
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# bookkeeping of Claude Code tasks: never versioned
+.claude_task/
+.claude_tmp/

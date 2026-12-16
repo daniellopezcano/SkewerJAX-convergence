@@ -1,0 +1,57 @@
+# Continuous integration on every push and pull request, on a clean GitHub runner: no simulation data, no GPU.
+#
+#   lint   the pre-commit hooks on every file;
+#   tests  tests/check.py and pytest, on SkewerJAX-core and SkewerJAX-stats checked out next to this repository.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: # a newer push to the same branch cancels the run in progress
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAX_PLATFORMS: cpu
+  SKEWERJAX_DATA: /nonexistent # no snapshots and no campaign on the runner: check.py skips its data step
+  SKEWERJAX_CAMPAIGN: /nonexistent
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install pre-commit==4.7.0
+      - run: pre-commit run --all-files --show-diff-on-failure
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: SkewerJAX-core and SkewerJAX-stats, next to this repository
+        run: |
+          for name in SkewerJAX-core SkewerJAX-stats; do
+            git clone --depth 1 "https://github.com/daniellopezcano/${name}.git" "../${name}"
+          done
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (the two siblings, and this package with CLASS, editable)
+        run: pip install -e ../SkewerJAX-core -e ../SkewerJAX-stats -e ".[dev,class]"
+      - name: Quick check (its data step skips without the data)
+        run: python tests/check.py
+      - name: Tests
+        run: pytest

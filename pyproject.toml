@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skewerjax-convergence"
+version = "0.2.0"
+description = "Convergence tests of SkewerJAX skewers through TNG50: the number of skewers, the resolution of the simulation, and fake_spectra on the same skewers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Daniel Lopez Cano" }]
+keywords = ["cosmology", "Lyman-alpha forest", "convergence", "simulations", "JAX"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Astronomy",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+]
+# skewerjax, skewerjax-stats: SkewerJAX-core and SkewerJAX-stats, installed from the sibling folders (environment.yml)
+# psutil, nvidia-ml-py: the monitor of the GPU campaign (skewerjax_convergence.monitor; without NVML the GPU is not watched)
+dependencies = ["skewerjax>=0.1.0", "skewerjax-stats>=0.1.0", "h5py>=3.15.1", "pyyaml>=6", "psutil>=5.9", "nvidia-ml-py>=12"]
+
+[project.optional-dependencies]
+notebooks = ["jupyter>=1.1.1", "ipykernel>=7.2.0", "ipympl>=0.10.0", "nbformat>=5.10.4", "nbconvert>=7.17.1"]
+class = ["classy>=3.3,<3.4.5"]  # CLASS, the linear P(k) of notebooks 02 to 04 (as SkewerJAX-stats); compiled by pip
+dev = ["pytest>=8", "ruff>=0.17", "pre-commit>=4", "nbstripout>=0.8"]
+
+[tool.setuptools.packages.find]
+include = ["skewerjax_convergence*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:jax.*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["notebooks", "*.md", "external"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E731", "E741", "E702", "B023", "B905", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+"skewerjax_convergence/convergence.py" = ["UP"]   # the statistics. typing style as in the original package
+"tests/**" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skewerjax_convergence"]
+known-third-party = ["skewerjax", "skewerjax_stats"]
+known-local-folder = ["toy", "conftest"]
+
+[tool.ruff.format]
+quote-style = "double"
