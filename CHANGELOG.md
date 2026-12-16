@@ -22,7 +22,8 @@ A simple repository for the two convergence tests and the comparison with fake_s
   `TARGET_MEAN_FLUX`; `--mean-flux` on the command line).
 - **The notebooks**, rewritten on the campaign: `01_TNG_skewers` (was 17), `02_convergence_number_of_skewers` (was 20),
   `03_convergence_simulation_resolution` (was 21), and the new `04_differences_wrt_fake_spectra`. One figure per
-  quantity for P1D and for P(k, μ), saved in `notebooks/figures/`. Notebooks 02 and 04 rescale τ to the DESI DR1 mean
+  quantity for P1D and for P(k, μ). Every notebook saves its figures in `notebooks/figures/<notebook>/`, under the same
+  names (`plotting.figure_name`; the README lists them). Notebooks 02 and 04 rescale τ to the DESI DR1 mean
   flux; 03 keeps it as simulated.
 - **Installation**: `scripts/install.sh` does everything (the sibling repositories, the conda environment, fake_spectra,
   the kernel, the check); `classy` comes with `environment.yml`.

@@ -12,7 +12,8 @@ run's difference from the reference [%] (``convergence.compare_runs``) on a line
   pairs; ``runs_ylim`` gives several such figures one log y range;
 * ``plot_runs_wedges``: one quantity of P(k, mu) or of P(k, mu) / P_lin(k) (``convergence.ratio_to_linear``) in every mu
   wedge, the runs above, the residuals below, with ForestFlow's ratio as in SkewerJAX-stats' notebook 04;
-* ``save_figure``: a figure as ``<folder>/<name>.png`` (``figure_name``: a file name for a quantity);
+* ``save_figure``: a figure as ``<folder>/<name>.png`` (``figure_name``: the file name of a statistic
+  of a quantity, the same in every notebook);
 * ``plot_dag``: the architecture of this repository (``dag.CONVERGENCE_DAG``).
 
 The theme's colours (``FG``, ``BG``, ``DIM``) follow ``use_style``."""
@@ -572,10 +573,13 @@ def plot_runs_wedges(
     return fig, main, res
 
 
-def figure_name(prefix: str, quantity: str) -> str:
-    """A file name (no extension) for the figure of ``quantity``: "p1d", "HI-LyA|SiIII-1206" -> "p1d_HI-LyA_x_SiIII-1206",
-    "order 2" -> "order_2"."""
-    return f"{prefix}_{quantity}".replace("|", "_x_").replace(" ", "_").replace("/", "-")
+def figure_name(statistic: str, quantity: str) -> str:
+    """The file name (no extension) of the figure of a ``statistic`` ("P1D", "P3D_kmu", "P3D_kmu_over_Plin") of a
+    ``quantity`` (``term_label``), the lines by their short names: "P1D_total", "P1D_order2", "P1D_LyA_auto",
+    "P1D_LyA_x_SiIII_cross"."""
+    a, _, b = quantity.replace("HI-LyA", "LyA").replace("SiIII-1206", "SiIII").partition("|")
+    name = a if not b else f"{a}_auto" if a == b else f"{a}_x_{b}_cross"
+    return f"{statistic}_{name}".replace(" ", "").replace("/", "-")
 
 
 def save_figure(fig, folder, name: str, *, dpi: int = 200):

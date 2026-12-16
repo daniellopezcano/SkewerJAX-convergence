@@ -119,7 +119,9 @@ def test_the_figures(toy, tmp_path):
     st = cp.run_styles(["coarse", "fine"], fiducial="fine")
     f, main, res = cp.plot_runs_p1d(C, st, "fine", "total", line_ids=lid, res_lim=5.0)
     assert res.get_ylim() == pytest.approx((-5.0, 5.0))
-    assert cp.save_figure(f, tmp_path, cp.figure_name("p1d", "total")).stat().st_size > 0
+    assert cp.save_figure(f, tmp_path, cp.figure_name("P1D", "total")).stat().st_size > 0
+    names = [cp.figure_name("P1D", q) for q in ("order 2", "HI-LyA|HI-LyA", "HI-LyA|SiIII-1206")]
+    assert names == ["P1D_order2", "P1D_LyA_auto", "P1D_LyA_x_SiIII_cross"]
     f2, main, res = cp.plot_runs_wedges(C, st, "fine", "P_mu", f"{lid[0]}|{lid[1]}", line_ids=lid, y_scale="linear")
     assert len(main) == fine["P_mu"]["total"].shape[0]
     plt.close("all")

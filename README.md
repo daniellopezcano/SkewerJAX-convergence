@@ -131,7 +131,18 @@ pre-commit run --all-files     # what CI's lint job runs
 ## Notebooks
 
 Run from `notebooks/` with the kernel `sjx-convergence`. Runtimes measured headless on an i9-13900KF (32 threads), CPU,
-with the statistics cached. Notebooks 02 to 04 save their figures in `notebooks/figures/<notebook>/` (`SAVE_FIGURES`).
+with the statistics cached. Every notebook saves its figures as PNGs in `notebooks/figures/<notebook>/` (not in git; `SAVE_FIGURES = False`: only
+shown), with the same names in every folder:
+
+| file | figure |
+|---|---|
+| `P1D_<quantity>.png` | P1D |
+| `P3D_kmu_over_Plin_<quantity>.png` | P(k, μ) / P_lin(k) in four wedges of μ |
+| `P3D_kmu_<quantity>.png` | P(k, μ) in four wedges of μ (the cross, which changes sign) |
+| `skewer_transmission_and_overflux.png` | 01: one skewer |
+| `skewer_<number>_tau_and_flux.png` | 04: τ, F and ΔF of one skewer in both codes |
+
+`<quantity>`: `total`, `order2`, `LyA_auto`, `SiIII_auto`, `LyA_x_SiIII_cross`.
 
 | notebook | what it demonstrates | runtime | data | parent in SkewerJAX |
 |---|---|---:|---|---|
